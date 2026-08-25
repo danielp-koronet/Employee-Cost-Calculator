@@ -463,7 +463,19 @@
       </select>
       <div class="helper" id="colombiaSalaryHelper" data-i18n-html="coSalaryHelper">
         <b>Normal:</b> base + prestaciones (cesantías, prima, intereses, vacaciones) por separado.<br/>
-        <b>Integral:</b> incluye factor prestacional (mín 30%). IBC = 70% del integral. Requiere ≥13 SMMLV.
+        <b>Integral:</b> incluye factor prestacional (mín 30%). IBC = 70% del integral. Requiere ≥13 SMMLV ($22.761.765 en 2026).
+      </div>
+      <div id="integralBlockedNotice" style="display:none;background:rgba(245,158,11,0.12);border:1px solid var(--warn);border-radius:8px;padding:9px 11px;font-size:11.5px;margin-top:8px;line-height:1.45;color:var(--text)"></div>
+    </div>
+
+    <div id="ecuadorTenureWrap" style="display:none">
+      <label for="ecuadorTenure" data-i18n="ecTenureLabel">Antigüedad del empleado (Ecuador)</label>
+      <select id="ecuadorTenure">
+        <option value="under1" data-i18n="ecTenureUnder1">Menos de 1 año</option>
+        <option value="over1" selected data-i18n="ecTenureOver1">Más de 1 año</option>
+      </select>
+      <div class="helper" id="ecuadorTenureHelper" data-i18n-html="ecTenureHelper">
+        Los <b>fondos de reserva</b> (8.33%) aplican solo después de cumplir 1 año continuo de trabajo. El <b>décimo cuarto</b> se calcula sobre el SBU vigente ($482 en 2026).
       </div>
     </div>
 
@@ -635,7 +647,9 @@ const TRANSLATIONS = {
     coSalaryTypeLabel: "Tipo de salario (Colombia)",
     coNormal: "Salario Normal",
     coIntegral: "Salario Integral",
-    coSalaryHelper: "<b>Normal:</b> base + prestaciones (cesantías, prima, intereses, vacaciones) por separado.<br/><b>Integral:</b> incluye factor prestacional (mín 30%). IBC = 70% del integral. Requiere ≥13 SMMLV.",
+    coIntegralOptionSuffix: "(no disponible)",
+    coIntegralBlocked: "⚠️ <b>Salario Integral no disponible.</b> El art. 132 del CST exige un mínimo de {smmlv} SMMLV: <b>{min}</b>/mes ({minUSD}) con el SMMLV de {year}. El salario ingresado queda {falta} por debajo de ese piso.",
+    coSalaryHelper: "<b>Normal:</b> base + prestaciones (cesantías, prima, intereses, vacaciones) por separado.<br/><b>Integral:</b> incluye factor prestacional (mín 30%). IBC = 70% del integral. Requiere ≥13 SMMLV ($22.761.765 en 2026).",
     health: "Salud privada (mensual USD)",
     bonus: "Bono anual (% salario)",
     contractorPlatformLabel: "Plataforma para Contractor",
@@ -684,7 +698,20 @@ const TRANSLATIONS = {
     // Colombia
     coIntegralCharges: "Cargas patronales sobre IBC (30% × 70% salario)",
     coIntegralPrestaciones: "Prestaciones (incluidas en salario integral)",
-    coNormalCharges: "Cargas patronales (salud, pensión, ARL, parafiscales ~30.5%)",
+    coNormalCharges: "Cargas patronales (salud, pensión, ARL, parafiscales)",
+    coExoneracionNote: " (exoneración Ley 1607)",
+    coLegalDisclaimer: "ℹ️ Los valores están sujetos a cambios por modificaciones en la normativa laboral y de contratación en Colombia. Verifica con tu contador antes de tomar decisiones.",
+    // Ecuador
+    ecTenureLabel: "Antigüedad del empleado (Ecuador)",
+    ecTenureUnder1: "Menos de 1 año",
+    ecTenureOver1: "Más de 1 año",
+    ecTenureHelper: "Los <b>fondos de reserva</b> (8.33%) aplican solo después de cumplir 1 año continuo de trabajo. El <b>décimo cuarto</b> se calcula sobre el SBU vigente ($482 en 2026).",
+    ecIessPatronal: "Aporte patronal IESS (11.15% + 1% IECE/SECAP)",
+    ecDecimoTercero: "Décimo tercer sueldo (1 sueldo/año)",
+    ecDecimoCuarto: "Décimo cuarto sueldo (1 SBU/año · $482)",
+    ecVacaciones: "Vacaciones (15 días/año)",
+    ecFondosReserva: "Fondos de reserva (8.33% · tras 1er año)",
+    ecLegalDisclaimer: "ℹ️ Los valores están sujetos a cambios por modificaciones en la normativa laboral y de contratación en Ecuador. Verifica con tu contador antes de tomar decisiones.",
     coCesantias: "Cesantías (1 mes/año)",
     coIntereses: "Intereses cesantías (12%)",
     coPrima: "Prima de servicios (1 mes/año)",
@@ -729,7 +756,9 @@ const TRANSLATIONS = {
     coSalaryTypeLabel: "Salary type (Colombia)",
     coNormal: "Standard salary",
     coIntegral: "Integral salary",
-    coSalaryHelper: "<b>Standard:</b> base + benefits (severance, bonus, interest, vacation) accrued separately.<br/><b>Integral:</b> includes benefits factor (min 30%). Contribution base = 70% of integral. Requires ≥13 monthly minimum wages.",
+    coIntegralOptionSuffix: "(not available)",
+    coIntegralBlocked: "⚠️ <b>Integral salary not available.</b> Art. 132 of the Colombian Labor Code requires at least {smmlv} monthly minimum wages: <b>{min}</b>/month ({minUSD}) at the {year} minimum wage. The salary entered is {falta} below that floor.",
+    coSalaryHelper: "<b>Standard:</b> base + benefits (severance, bonus, interest, vacation) accrued separately.<br/><b>Integral:</b> includes benefits factor (min 30%). Contribution base = 70% of integral. Requires ≥13 monthly minimum wages (COP $22,761,765 in 2026).",
     health: "Private health (monthly USD)",
     bonus: "Annual bonus (% of salary)",
     contractorPlatformLabel: "Contractor platform",
@@ -778,7 +807,20 @@ const TRANSLATIONS = {
     // Colombia
     coIntegralCharges: "Employer charges on contribution base (30% × 70% salary)",
     coIntegralPrestaciones: "Benefits (included in integral salary)",
-    coNormalCharges: "Employer charges (health, pension, ARL, parafiscales ~30.5%)",
+    coNormalCharges: "Employer charges (health, pension, ARL, parafiscales)",
+    coExoneracionNote: " (Law 1607 exemption)",
+    coLegalDisclaimer: "ℹ️ Values are subject to change due to updates in Colombian labor and hiring regulations. Verify with your accountant before making decisions.",
+    // Ecuador
+    ecTenureLabel: "Employee tenure (Ecuador)",
+    ecTenureUnder1: "Less than 1 year",
+    ecTenureOver1: "More than 1 year",
+    ecTenureHelper: "<b>Reserve funds</b> (8.33%) apply only after 1 continuous year of work. The <b>14th-month bonus</b> is calculated on the current minimum wage (SBU $482 in 2026).",
+    ecIessPatronal: "IESS employer contribution (11.15% + 1% IECE/SECAP)",
+    ecDecimoTercero: "13th-month bonus (1 salary/year)",
+    ecDecimoCuarto: "14th-month bonus (1 SBU/year · $482)",
+    ecVacaciones: "Vacation (15 days/yr)",
+    ecFondosReserva: "Reserve funds (8.33% · after 1st year)",
+    ecLegalDisclaimer: "ℹ️ Values are subject to change due to updates in Ecuadorian labor and hiring regulations. Verify with your accountant before making decisions.",
     coCesantias: "Severance (1 mo/yr)",
     coIntereses: "Severance interest (12%)",
     coPrima: "Service bonus (1 mo/yr)",
@@ -963,34 +1005,75 @@ function toggleTheme() {
 /* =========================================================
    TASAS DE CAMBIO EN VIVO
    ========================================================= */
+// Lista de APIs de tasas de cambio (con fallback). Cada una expone un parser distinto.
+const FX_PROVIDERS = [
+  {
+    name: "open.er-api.com",
+    url: "https://open.er-api.com/v6/latest/USD",
+    parse: (data) => {
+      if (data.result !== "success") throw new Error("API result: " + data.result);
+      return data.rates;
+    }
+  },
+  {
+    name: "exchangerate-api.com",
+    url: "https://api.exchangerate-api.com/v4/latest/USD",
+    parse: (data) => data.rates
+  },
+  {
+    name: "jsdelivr-currency-api",
+    url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json",
+    parse: (data) => {
+      const rates = {};
+      Object.keys(data.usd).forEach(k => { rates[k.toUpperCase()] = data.usd[k]; });
+      return rates;
+    }
+  }
+];
+
 async function refreshFx() {
   const statusEl = document.getElementById("fxStatus");
   statusEl.textContent = t("fxUpdating");
-  try {
-    const resp = await fetch("https://open.er-api.com/v6/latest/USD");
-    if (!resp.ok) throw new Error("HTTP " + resp.status);
-    const data = await resp.json();
-    if (data.result !== "success") throw new Error("API result: " + data.result);
-    const rates = data.rates;
-    let updated = 0;
-    Object.keys(countries).forEach(name => {
-      const c = countries[name];
-      if (rates[c.currency]) {
-        c.fx = rates[c.currency];
-        updated++;
-      }
-    });
-    fxLastUpdate = new Date();
-    fxSource = "open.er-api.com";
-    const locale = currentLang === "en" ? "en-US" : "es-CO";
-    const localTime = fxLastUpdate.toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
-    statusEl.innerHTML = t("fxLiveRates", { n: updated, time: `<span style="color:var(--good)">${localTime}</span>` });
-    recalc();
-  } catch (e) {
-    console.warn("FX fetch failed:", e);
-    statusEl.innerHTML = `<span style="color:var(--warn)">${t("fxFallback")}</span> · ${e.message}`;
-    fxSource = "hardcoded";
+
+  // Detectar si se abrió como file:// (algunos navegadores bloquean fetch desde file://)
+  if (location.protocol === "file:") {
+    console.warn("Running from file:// — fetch puede ser bloqueado por el navegador.");
   }
+
+  let lastErr = null;
+  for (const provider of FX_PROVIDERS) {
+    try {
+      const resp = await fetch(provider.url, { cache: "no-store" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const data = await resp.json();
+      const rates = provider.parse(data);
+      let updated = 0;
+      Object.keys(countries).forEach(name => {
+        const c = countries[name];
+        if (rates[c.currency]) {
+          c.fx = rates[c.currency];
+          updated++;
+        }
+      });
+      fxLastUpdate = new Date();
+      fxSource = provider.name;
+      const locale = currentLang === "en" ? "en-US" : "es-CO";
+      const localTime = fxLastUpdate.toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
+      statusEl.innerHTML = t("fxLiveRates", { n: updated, time: `<span style="color:var(--good)">${localTime}</span>` });
+      recalc();
+      return;
+    } catch (e) {
+      console.warn(`FX provider ${provider.name} failed:`, e);
+      lastErr = e;
+    }
+  }
+
+  // Todos los providers fallaron
+  fxSource = "hardcoded";
+  const fileHint = (location.protocol === "file:")
+    ? ` · ${currentLang === "en" ? "open via http(s):// (some browsers block fetch from file://)" : "abre vía http(s):// (algunos navegadores bloquean fetch desde file://)"}`
+    : "";
+  statusEl.innerHTML = `<span style="color:var(--warn)">${t("fxFallback")}</span> · ${lastErr ? lastErr.message : "network error"}${fileHint}`;
 }
 
 /* =========================================================
@@ -1064,6 +1147,18 @@ function fmtUSD(v) { return fmt(v, "USD"); }
 /* =========================================================
    CÁLCULOS
    ========================================================= */
+/* ---------------------------------------------------------------------------
+   COLOMBIA — salario mínimo y piso del salario integral
+   ⚠️ ACTUALIZAR CADA ENERO: el SMMLV cambia por decreto del Gobierno.
+   SMMLV 2026 = $1.750.905 COP/mes (vigente desde el 1 de enero de 2026).
+   Salario integral (art. 132 CST): mínimo 10 SMMLV + 30% de factor
+   prestacional = 13 SMMLV = $22.761.765 COP/mes.
+   --------------------------------------------------------------------------- */
+const SMMLV_COP = 1750905;
+const SMMLV_YEAR = 2026;
+const SALARIO_INTEGRAL_MIN_SMMLV = 13;
+const SALARIO_INTEGRAL_MIN_COP = SMMLV_COP * SALARIO_INTEGRAL_MIN_SMMLV;
+
 function getInputs() {
   const country = document.getElementById("country").value;
   const cdata = countries[country];
@@ -1080,16 +1175,24 @@ function getInputs() {
     salaryUSD = salaryInput / cdata.fx;
   }
 
+  // Colombia: el salario integral solo es válido desde 13 SMMLV (art. 132 CST).
+  // Si el salario no alcanza el piso, se fuerza "normal" para que ningún
+  // cálculo use el esquema integral con un salario que no lo permite.
+  const integralAllowed = (country !== "Colombia") || (salaryLOCAL >= SALARIO_INTEGRAL_MIN_COP);
+  const salaryTypeRaw = document.getElementById("colombiaSalaryType").value;
+
   return {
     country,
     cdata,
     salaryUSD,
     salaryLOCAL,
+    integralAllowed,
     healthUSD: parseFloat(document.getElementById("health").value) || 0,
     bonusPct: (parseFloat(document.getElementById("bonus").value) || 0) / 100,
     contractorPlatform: document.getElementById("contractorPlatform").value,
     eorProvider: document.getElementById("eorProvider").value,
-    colombiaSalaryType: document.getElementById("colombiaSalaryType").value
+    colombiaSalaryType: (!integralAllowed && salaryTypeRaw === "integral") ? "normal" : salaryTypeRaw,
+    ecuadorTenure: document.getElementById("ecuadorTenure").value
   };
 }
 
@@ -1104,12 +1207,37 @@ function calcEmployerExtras(inp) {
     items.push([t("coIntegralCharges"), cargasPatronales]);
     items.push([t("coIntegralPrestaciones"), 0]);
   } else if (inp.country === "Colombia" && inp.colombiaSalaryType === "normal") {
-    const cargasPatronales = salaryUSD * 0.305;
-    items.push([t("coNormalCharges"), cargasPatronales]);
+    // Exoneración Ley 1607/2012 (CREE): empleador no paga salud 8.5%, SENA 2% e ICBF 3%
+    // sobre trabajadores que devengan menos de 10 SMMLV (ver SMMLV_COP arriba).
+    const exoneracionAplica = inp.salaryLOCAL < (10 * SMMLV_COP);
+    // Desglose de cargas patronales (ARL estándar riesgo mínimo I = 0.522%):
+    //   Pensión 12% + ARL 0.522% + Caja compensación 4% = 16.522% (base con exoneración)
+    //   + Salud 8.5% + SENA 2% + ICBF 3% = +13.5% (sin exoneración) → 30.022%
+    const SALUD = 0.085, PENSION = 0.12, ARL = 0.00522, CAJA = 0.04, SENA = 0.02, ICBF = 0.03;
+    const cargasPct = exoneracionAplica
+      ? (PENSION + ARL + CAJA)
+      : (SALUD + PENSION + ARL + CAJA + SENA + ICBF);
+    const cargasPatronales = salaryUSD * cargasPct;
+    items.push([t("coNormalCharges") + (exoneracionAplica ? t("coExoneracionNote") : ""), cargasPatronales]);
     items.push([t("coCesantias"), salaryUSD * 0.0833]);
     items.push([t("coIntereses"), salaryUSD * 0.01]);
     items.push([t("coPrima"), salaryUSD * 0.0833]);
     items.push([t("coVacaciones"), salaryUSD * 0.0417]);
+  } else if (inp.country === "Ecuador") {
+    // SBU 2026 Ecuador = $482 USD (Acuerdo Ministerial MDT-2025-195)
+    const SBU_2026_USD = 482;
+    // IESS aporte patronal: 11.15% + IECE/SECAP 1% = 12.15%
+    items.push([t("ecIessPatronal"), salaryUSD * 0.1215]);
+    // Décimo tercero: 1 sueldo/año = 8.33% mensual
+    items.push([t("ecDecimoTercero"), salaryUSD * 0.0833]);
+    // Décimo cuarto: 1 SBU/año (fijo, no depende del salario)
+    items.push([t("ecDecimoCuarto"), SBU_2026_USD / 12]);
+    // Vacaciones: 15 días/año = 4.17% mensual
+    items.push([t("ecVacaciones"), salaryUSD * 0.0417]);
+    // Fondos de reserva: 8.33% solo tras 1er año de trabajo continuo
+    if (inp.ecuadorTenure === "over1") {
+      items.push([t("ecFondosReserva"), salaryUSD * 0.0833]);
+    }
   } else {
     const employerChargesUSD = salaryUSD * inp.cdata.employerCharges;
     const thirteenthMonthlyUSD = (salaryUSD * inp.cdata.thirteenth) / 12;
@@ -1188,8 +1316,9 @@ function calcDirect(inp) {
   const bonusMonthlyUSD = (salaryUSD * 12 * inp.bonusPct) / 12;
   const healthUSD = inp.healthUSD;
   // Costos de operación legal/contable por empleado (estimado)
-  const payrollProviderUSD = 150;
-  const legalOverheadUSD = 100;
+  const LATAM_LOWCOST_COUNTRIES = ["Colombia", "Ecuador"];
+  const payrollProviderUSD = LATAM_LOWCOST_COUNTRIES.includes(inp.country) ? 25 : 150;
+  const legalOverheadUSD = LATAM_LOWCOST_COUNTRIES.includes(inp.country) ? 10 : 100;
 
   const extrasTotal = extras.reduce((a, [, v]) => a + v, 0);
   const monthlyUSD = salaryUSD + extrasTotal + bonusMonthlyUSD +
@@ -1210,7 +1339,10 @@ function calcDirect(inp) {
       [t("payrollProviderEst"), payrollProviderUSD],
       [t("legalOverheadEst"), legalOverheadUSD],
       [t("privateHealthLine"), healthUSD]
-    ]
+    ],
+    footnote: (inp.country === "Colombia") ? t("coLegalDisclaimer")
+            : (inp.country === "Ecuador")  ? t("ecLegalDisclaimer")
+            : null
   };
 }
 
@@ -1249,6 +1381,7 @@ function renderCard(scenario, fx, currency, isBest) {
           `<li><span>${label}</span><span>${fmtUSD(val)}</span></li>`
         ).join("")}
       </ul>
+      ${scenario.footnote ? `<div class="card-footnote" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.4">${scenario.footnote}</div>` : ""}
     </div>
   `;
 }
@@ -1379,6 +1512,36 @@ function addCountry() {
 /* =========================================================
    ACTUALIZAR
    ========================================================= */
+/* Habilita o deshabilita la opción "Salario Integral" según el piso legal.
+   Si el salario no alcanza 13 SMMLV, la opción queda deshabilitada, el
+   selector vuelve a "Salario Normal" y se muestra el aviso con el monto. */
+function applyIntegralGate(inp) {
+  const sel = document.getElementById("colombiaSalaryType");
+  const notice = document.getElementById("integralBlockedNotice");
+  if (!sel || !notice) return;
+  const opt = sel.querySelector('option[value="integral"]');
+  if (!opt) return;
+
+  const blocked = (inp.country === "Colombia") && !inp.integralAllowed;
+
+  opt.disabled = blocked;
+  opt.textContent = t("coIntegral") + (blocked ? " " + t("coIntegralOptionSuffix") : "");
+  if (blocked && sel.value === "integral") sel.value = "normal";
+
+  if (blocked) {
+    notice.innerHTML = t("coIntegralBlocked", {
+      smmlv: SALARIO_INTEGRAL_MIN_SMMLV,
+      year: SMMLV_YEAR,
+      min: fmt(SALARIO_INTEGRAL_MIN_COP, "COP"),
+      minUSD: fmtUSD(SALARIO_INTEGRAL_MIN_COP / inp.cdata.fx),
+      falta: fmt(Math.max(0, SALARIO_INTEGRAL_MIN_COP - inp.salaryLOCAL), "COP")
+    });
+    notice.style.display = "block";
+  } else {
+    notice.style.display = "none";
+  }
+}
+
 function recalc() {
   const inp = getInputs();
   currentCountry = inp.country;
@@ -1386,6 +1549,9 @@ function recalc() {
     "(" + (document.getElementById("salaryInput").value === "USD" ? "USD" : inp.cdata.currency) + ")";
   document.getElementById("colombiaSalaryTypeWrap").style.display =
     (inp.country === "Colombia") ? "block" : "none";
+  applyIntegralGate(inp);
+  document.getElementById("ecuadorTenureWrap").style.display =
+    (inp.country === "Ecuador") ? "block" : "none";
 
   // Banner de notificación cuando salud o bono están en 0
   const notice = document.getElementById("extrasNotice");
@@ -1422,7 +1588,7 @@ function recalc() {
    EVENTOS
    ========================================================= */
 function bindEvents() {
-  ["country","salary","salaryInput","health","bonus","contractorPlatform","eorProvider","colombiaSalaryType"]
+  ["country","salary","salaryInput","health","bonus","contractorPlatform","eorProvider","colombiaSalaryType","ecuadorTenure"]
     .forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1441,4 +1607,3 @@ refreshFx();
 </script>
 </body>
 </html>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
